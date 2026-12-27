@@ -1,0 +1,2 @@
+# After Rain · First descent
+A single player races a personal best on 300 m of coastal road. Start with one action. Accelerate downhill, carve two bends, hold a slide, jump a crest and land once for points. Finish, compare time, retry. Keep both hands on the same controls across keyboard and touch. A single original rider and board are the focus. Defer avatar imports, competing live AI, online features and more courses until a run is fun.
