@@ -1,28 +1,30 @@
-# After Rain
+# After Rain • Sunset Descent
 
-A downhill longboard time trial from Veltrix Productions. Find a clean line down 300 metres of rain-washed coast at Cape Aoi. Your quickest run becomes the ghost you chase next time.
+A landscape downhill longboarding game by Larptech.
 
-![Cape Aoi and its coastal road](public/coast.webp)
+[Play After Rain](https://after-rain-veltrix.memorablestar16.chatgpt.site)
+
+![Sunset Descent title illustration](public/hero.webp)
 
 ## Ride
 
-Start the run and gravity takes over. Use the on-screen buttons on phones. Landscape gives you a wider view into corners.
+Clear at least 10 of the 18 cyan gates on the 900 m Cape Aoi course. Aim down the middle to chain boosts. The fastest qualifying time on this browser becomes your ghost.
 
 | Action | Keyboard |
 | --- | --- |
-| Carve | A / D or left / right arrows |
-| Tuck for speed | W or up arrow |
-| Slide to slow down | Space, S or down arrow |
+| Steer | A / D or left / right |
+| Tuck | W or up |
+| Slide | Space, S or down |
 | Kickflip | J or X |
 | Pause | Escape or P |
-| Retry | R |
+| Restart | R |
 
-Slide while steering into a bend, then release to score. A clean kickflip earns 150 points. Jump on the yellow chevrons for 300. Hitting a rail costs speed and cancels a trick in progress. Only elapsed time determines which ghost is saved.
+On mobile, turn the device sideways. The on-screen controls support steering with one hand and tricks with the other. A supported mobile browser can enter fullscreen and lock orientation on start. Where the browser declines that request, the stage rotates in portrait to keep the landscape layout.
+
+Release a slide in a bend to turn points into speed. Jump on a yellow launch zone for a crest flip worth 300. Keep away from the rails to protect your streak.
 
 ## Development
 
-Use Node 22.18 or 24. Run `npm ci`, then `npm run dev` and open the local address. Run `npm test` for simulation and persistence tests. Use `npm run build` to compile the static site in `dist/`.
+Use Node 22.18 or 24. Run `npm ci`, then `npm run dev` and open the local address. Run `npm test` for simulation and persistence tests or `npm run build` to compile the static site in `dist/`.
 
-WebGL 2 renders the full scene. A Canvas mode uses the same physics on browsers without it. Toggle reflections, reduced motion and ghost racing in settings. The game runs locally in the browser without an account or a leaderboard.
-
-The rider, longboard and terrain are built in code. The sky is an original generated panorama. The fallback title and motion sheet were rendered from this scene. Wheel and spray noises are synthesized while riding. See public/NOTICE.txt for library and font notices.
+The Canvas renderer projects a curved course, painted scenery and an articulated hand-coded rider. The title illustration, panorama and vegetation atlas are original generated game art. FastNoise Lite produces road textures and verge variation. Wheel, wind, spray and collision sounds use Web Audio. Library and typeface credits are in public/NOTICE.txt.
