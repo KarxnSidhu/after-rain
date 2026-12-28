@@ -1,13 +1,16 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {gates,LENGTH} from '../src/route.ts'
 import {initial,advance} from '../src/ride.ts'
 import {readBest,saveBest,recordPose,ghostPose} from '../src/records.ts'
 
 function record(){
   const r=initial(),frames=[recordPose(r)]
   for(let tick=1;!r.finished && tick<8000;tick++){
-    advance(r,{steer:0,tuck:true,jump:tick===13,slide:false},1/120)
+    const aim=gates.find(g=>g.s>r.s)?.x??0
+    const error=aim-r.offset-.1*r.drift
+    advance(r,{steer:Math.abs(error)<.3?0:Math.sign(error),tuck:true,jump:tick===13,slide:false},1/120)
     if(tick%4===0||r.finished)frames.push(recordPose(r))
   }
   return {time:r.time,frames}
@@ -25,13 +28,17 @@ test('all game controls, labels and HUD nodes referenced by the controller exist
 })
 
 test('round trip a real race and replay between its samples',()=>{
-  const db=new Map()
+  const oldKey='veltrix.after-rain.aoi.1'
+  const db=new Map([[oldKey,'legacy data']])
   storage({getItem:key=>db.get(key),setItem:(key,val)=>db.set(key,val)})
   assert.equal(readBest(),undefined)
   const run=record()
   assert.ok(saveBest(run))
   const loaded=readBest()
   assert.deepEqual(loaded,run)
+  assert.equal(db.get(oldKey),'legacy data')
+  assert.equal(db.size,2)
+  assert.equal(ghostPose(loaded,run.time).s,LENGTH)
   assert.equal(ghostPose(loaded,1/60).s,run.frames[1][0]/2)
   assert.equal(ghostPose(loaded,run.time+.01),undefined)
 })
